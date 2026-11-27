@@ -42,7 +42,7 @@ onMounted(() => {
 <template>
   <Head :title="post.title" />
 
-  <div class="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+  <div class="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-text-primary scheme-dark">
     <SiteNavbar />
 
     <!-- Jump navigation + back to top -->

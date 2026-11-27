@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { Deferred, Head, Link } from '@inertiajs/vue3'
 import NewsletterForm from '@/components/NewsletterForm.vue'
 import PostCard from '@/components/PostCard.vue'
+import HeroNetwork from '@/components/HeroNetwork.vue'
 import SiteNavbar from '@/components/SiteNavbar.vue'
 import { useI18n } from '@/composables/useI18n'
 
@@ -66,7 +67,8 @@ function formatDate(date: string) {
 <template>
   <Head title="DevAfora — Lucas Sahdo, Engenheiro de Software" />
 
-  <div class="min-h-screen bg-surface-primary font-sans text-text-primary">
+  <div class="relative isolate min-h-screen overflow-x-clip bg-surface-primary font-sans text-text-primary scheme-dark">
+    <HeroNetwork />
     <SiteNavbar />
 
     <div class="mx-auto flex max-w-[1100px] flex-col items-center px-6 pb-12 pt-28">
@@ -79,13 +81,15 @@ function formatDate(date: string) {
           class="mb-5 h-28 w-28 rounded-full border-2 border-brand/40 object-cover shadow-lg shadow-brand/10 sm:h-32 sm:w-32"
         />
 
-        <h1 class="font-heading text-3xl font-semibold tracking-tight md:text-4xl">
+        <h1
+          class="bg-gradient-to-br from-white via-slate-100 to-brand bg-clip-text pb-1 font-heading text-4xl font-bold leading-tight tracking-[-0.02em] text-transparent md:text-5xl"
+        >
           Lucas Sahdo
         </h1>
-        <p class="mt-2 text-base font-medium text-brand md:text-lg">
+        <p class="mt-2 font-heading text-xl font-semibold tracking-tight text-brand md:text-2xl">
           {{ t('heroTitle') }}
         </p>
-        <p class="mt-1 text-sm text-text-muted">
+        <p class="mt-1.5 text-sm text-text-secondary md:text-base">
           {{ t('heroSubtitle') }}
         </p>
 

@@ -36,7 +36,8 @@
         <link rel="apple-touch-icon" href="/images/logo_icon.png">
 
         {{-- Self-hosted: fonts.bunny.net intermittently hung and this stylesheet blocks rendering. --}}
-        <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
         <link href="/fonts/fonts.css" rel="stylesheet" />
 
         @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])

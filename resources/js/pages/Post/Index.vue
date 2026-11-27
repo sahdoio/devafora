@@ -26,7 +26,7 @@ defineProps<{
 <template>
   <Head title="Posts - DevAfora" />
 
-  <div class="min-h-screen bg-surface-primary font-sans text-text-primary">
+  <div class="min-h-screen bg-surface-primary font-sans text-text-primary scheme-dark">
     <SiteNavbar />
 
     <!-- Back to home -->
