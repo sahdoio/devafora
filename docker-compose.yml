@@ -63,6 +63,11 @@ services:
       - '${FORWARD_VITE_PORT:-5173}:${FORWARD_VITE_PORT:-5173}'
     volumes:
       - ./:/var/www
+      - type: volume
+        source: devafora-node-modules
+        target: /var/www/node_modules
+        volume:
+          nocopy: true
     networks:
       - devafora-network
 
@@ -77,3 +82,4 @@ services:
 
 volumes:
   devafora-db-volume:
+  devafora-node-modules:

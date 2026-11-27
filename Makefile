@@ -10,7 +10,7 @@ DC_TEST=docker compose --file docker-compose.yml --env-file ./src/.env.testing
 go:
 	make down
 	make up
-	sleep 3
+	sleep 2
 	make setup
 	make db-migrate
 	make wayfinder
@@ -20,7 +20,7 @@ go-test:
 	make down
 	docker volume rm -f devafora-db-test-volume
 	make up
-	sleep 3
+	sleep 2
 	make setup
 	make db-migrate-test
 
@@ -29,7 +29,7 @@ up:
 
 setup:
 	$(DC) exec devafora composer install
-	$(DC) exec devafora-nodejs npm install
+	$(DC) exec devafora-nodejs npm ci
 
 # Generate Wayfinder TS types in the php container (node container has no PHP)
 wayfinder:

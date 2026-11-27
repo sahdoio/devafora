@@ -48,9 +48,12 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     exif \
     intl
 
-# install redis extension
-RUN pecl install redis \
-  && docker-php-ext-enable redis
+# install phpredis from a tagged release without PECL channel discovery
+RUN mkdir -p /usr/src/php/ext/redis \
+  && curl -fsSL --retry 3 -o /tmp/phpredis.tar.gz https://codeload.github.com/phpredis/phpredis/tar.gz/refs/tags/6.3.0 \
+  && tar -xzf /tmp/phpredis.tar.gz --strip-components=1 -C /usr/src/php/ext/redis \
+  && docker-php-ext-install redis \
+  && rm -rf /tmp/phpredis.tar.gz /usr/src/php/ext/redis
 
 # install xdebug and configure
 RUN pecl channel-update pecl.php.net \
