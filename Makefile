@@ -2,7 +2,7 @@
 DC=docker compose --file docker-compose.yml --env-file .env
 DC_TEST=docker compose --file docker-compose.yml --env-file ./src/.env.testing
 
-.PHONY: go up setup down sh test paratest test-report logs db-migrate db-migrate-test db-seed db-rollback db-reset horizon log clear wayfinder
+.PHONY: go up setup down sh test paratest test-report logs db-migrate db-migrate-test db-seed db-rollback db-reset db-restore horizon log clear wayfinder
 
 %:
 	@:
@@ -69,6 +69,14 @@ db-reset:
 	make db-rollback
 	make db-migrate
 	make db-seed
+
+# Restore a mysqldump file into the docker MySQL (devafora-db), keeping the file:
+#   make db-restore storage/app/private/backups/2026-12-13-forge/devafora-mysql.sql
+# CREATE DATABASE/USE lines are dropped so the dump lands in the local database.
+db-restore:
+	@test -f "$(word 2,$(MAKECMDGOALS))" || { echo "Usage: make db-restore path/to/dump.sql"; exit 1; }
+	sed -e '/^CREATE DATABASE/d' -e '/^USE /d' "$(word 2,$(MAKECMDGOALS))" | $(DC) exec -T devafora-db sh -c 'mysql -uroot -p"$$MYSQL_ROOT_PASSWORD" "$$MYSQL_DATABASE"'
+	$(DC) exec devafora php artisan migrate --force
 
 horizon:
 	$(DC) exec devafora php artisan horizon
