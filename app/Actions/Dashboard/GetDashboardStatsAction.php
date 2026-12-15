@@ -36,10 +36,11 @@ class GetDashboardStatsAction
             ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
             ->groupBy('date')
             ->orderBy('date')
+            ->toBase()
             ->get()
-            ->map(fn ($item): array => [
+            ->map(fn (object $item): array => [
                 'date' => $item->date,
-                'count' => $item->count,
+                'count' => (int) $item->count,
             ]);
 
         // Recent subscriptions - last 7 days

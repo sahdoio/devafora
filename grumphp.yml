@@ -1,0 +1,23 @@
+# Checagens locais antes de cada commit (hook .githooks/pre-commit → make grum).
+# Roda dentro do container devafora. A CI (.github/workflows/ci.yml) repete as mesmas checagens.
+grumphp:
+  stop_on_failure: true
+  process_timeout: 600
+  hide_circumvention_tip: true
+  ascii:
+    failed: ~
+    succeeded: ~
+
+  tasks:
+    # Pint e PHPStan no projeto inteiro, como na CI.
+    shell:
+      scripts:
+        - ['-c', 'vendor/bin/pint --test']
+        - ['-c', 'vendor/bin/phpstan analyse --memory-limit=1G --no-progress']
+    # Testes em paralelo (Pest + paratest; SQLite em memória, um por processo).
+    shell_tests:
+      metadata:
+        task: shell
+      scripts:
+        - ['-c', 'php artisan test --parallel --processes=4']
+      triggered_by: [php, vue, ts, json, yml, yaml, neon, xml, md, env, example, lock]
