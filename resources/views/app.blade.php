@@ -30,7 +30,26 @@
             }
         </style>
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>{{ config('app.name', 'DevAfora') }}</title>
+
+        {{-- Lidas por WhatsApp, LinkedIn, X etc. na prévia do link: precisam vir do servidor (crawlers não rodam JS). --}}
+        @php
+            $shareTitle = 'DevAfora — Lucas Sahdo, Engenheiro de Software';
+            $shareDescription = 'Lucas Sahdo, Engenheiro de Software Sênior. Especialista em backend e arquitetura de sistemas.';
+        @endphp
+        <meta name="description" content="{{ $shareDescription }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="DevAfora">
+        <meta property="og:locale" content="pt_BR">
+        <meta property="og:title" content="{{ $shareTitle }}">
+        <meta property="og:description" content="{{ $shareDescription }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('images/profile.jpeg') }}">
+        <meta property="og:image:alt" content="Lucas Sahdo">
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="{{ $shareTitle }}">
+        <meta name="twitter:description" content="{{ $shareDescription }}">
+        <meta name="twitter:image" content="{{ asset('images/profile.jpeg') }}">
 
         <link rel="icon" href="/images/logo_icon.png" type="image/png">
         <link rel="apple-touch-icon" href="/images/logo_icon.png">
