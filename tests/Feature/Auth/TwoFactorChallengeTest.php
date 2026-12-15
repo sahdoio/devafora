@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Inertia\Testing\AssertableInertia;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Fortify\Features;
 
@@ -41,7 +42,7 @@ test('two factor challenge can be rendered', function (): void {
 
     $this->get(route('two-factor.login'))
         ->assertOk()
-        ->assertInertia(fn (Assert $assert): \Inertia\Testing\AssertableInertia => $assert
+        ->assertInertia(fn (Assert $assert): AssertableInertia => $assert
             ->component('auth/TwoFactorChallenge')
         );
 });

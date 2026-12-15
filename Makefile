@@ -2,12 +2,13 @@
 DC=docker compose --file docker-compose.yml --env-file .env
 DC_TEST=docker compose --file docker-compose.yml --env-file ./src/.env.testing
 
-.PHONY: go up setup down sh test paratest test-report logs db-migrate db-migrate-test db-seed db-rollback db-reset db-restore horizon log clear wayfinder
+.PHONY: go up setup down sh grum hooks test paratest test-report logs db-migrate db-migrate-test db-seed db-rollback db-reset db-restore horizon log clear wayfinder
 
 %:
 	@:
 
 go:
+	make hooks
 	make down
 	make up
 	sleep 2
@@ -43,6 +44,15 @@ sh:
 
 node-sh:
 	$(DC) exec devafora-nodejs sh
+
+grum: ## Checagens do pre-commit: Pint, PHPStan e testes em paralelo (GrumPHP)
+	@$(DC) ps --status running --services | grep -qx devafora || { echo "Container devafora parado: rode make up (ou git commit --no-verify para pular)."; exit 1; }
+	$(DC) exec -T -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+		devafora sh -c 'vendor/bin/grumphp run --no-interaction < /dev/null'
+
+hooks: ## Ativa os hooks versionados (.githooks): o pre-commit roda make grum
+	git config core.hooksPath .githooks
+	@echo "Hooks ativos: .githooks/pre-commit"
 
 test:
 	docker exec -it devafora php artisan test $(wordlist 2, $(words $(MAKECMDGOALS)), $(MAKECMDGOALS)) --coverage

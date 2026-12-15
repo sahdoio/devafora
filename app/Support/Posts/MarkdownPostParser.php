@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Posts;
 
+use App\Support\Locale;
 use Illuminate\Support\Carbon;
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\Autolink\AutolinkExtension;
@@ -50,7 +51,7 @@ class MarkdownPostParser
         $this->frontMatterParser = new FrontMatterParser(new SymfonyYamlFrontMatterParser);
     }
 
-    public function parse(string $slug, string $raw, string $locale = \App\Support\Locale::DEFAULT): MarkdownPost
+    public function parse(string $slug, string $raw, string $locale = Locale::DEFAULT): MarkdownPost
     {
         [$frontMatter, $body] = $this->split($raw);
 

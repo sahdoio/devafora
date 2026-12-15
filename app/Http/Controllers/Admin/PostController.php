@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Support\Locale;
 use App\Support\Posts\MarkdownPost;
 use App\Support\Posts\PostRepository;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -184,7 +185,7 @@ class PostController extends Controller
      * Upload a media file (image, PDF, ...) into the post's folder and return
      * its file name (to reference from the markdown) plus a preview URL.
      */
-    public function uploadAsset(Request $request, string $slug): \Illuminate\Http\JsonResponse
+    public function uploadAsset(Request $request, string $slug): JsonResponse
     {
         $request->validate([
             'file' => ['required', 'file', 'mimes:jpeg,png,jpg,gif,webp,svg,pdf,txt,zip', 'max:20480'],

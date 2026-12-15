@@ -6,12 +6,13 @@ use App\Http\Controllers\Admin\NewsletterController as AdminNewsletterController
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PostController;
+use App\Support\Locale;
 use Illuminate\Support\Facades\Route;
 
 // Language switch (cookie-based, default pt)
 Route::get('/locale/{locale}', function (string $locale) {
     return redirect()->back()->withCookie(
-        cookie()->forever(\App\Support\Locale::COOKIE, \App\Support\Locale::sanitize($locale))
+        cookie()->forever(Locale::COOKIE, Locale::sanitize($locale))
     );
 })->name('locale.switch');
 
