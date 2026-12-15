@@ -8,8 +8,8 @@ use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
 
 return RectorConfig::configure()
     ->withPaths([
-        __DIR__ . '/app',
-        __DIR__ . '/tests',
+        __DIR__.'/app',
+        __DIR__.'/tests',
     ])
     ->withSkip([
         AddLiteralSeparatorToNumberRector::class,

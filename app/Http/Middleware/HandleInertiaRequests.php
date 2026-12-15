@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Support\Locale;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -44,7 +45,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
-            'locales' => \App\Support\Locale::SUPPORTED,
+            'locales' => Locale::SUPPORTED,
             'giscus' => [
                 'repo' => config('services.giscus.repo'),
                 'repoId' => config('services.giscus.repo_id'),
