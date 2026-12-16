@@ -9,7 +9,7 @@ Transform your social media presence with a sleek, dark-themed platform that com
 
 - **🔗 Smart Link Management** - Organize and showcase your important links with custom icons and descriptions
 - **📝 Integrated Blog System** - Share long-form content with markdown support, syntax highlighting, and live preview
-- **💌 Newsletter Platform** - Build your audience with built-in email subscription management via Postmark
+- **💌 Newsletter Platform** - Build your audience with built-in email subscription management via Resend
 - **🎨 Theme Customization** - Personalize your brand with a complete color management system
 - **🌙 Dark Mode First** - Beautiful, modern dark interface designed for readability
 - **🔒 Secured Admin Panel** - Registration disabled by default - invite-only access
@@ -53,7 +53,7 @@ Visit http://localhost:8000 and start customizing!
 - Laravel 11 - Modern PHP framework
 - SQLite - Lightweight database
 - Fortify - Authentication & security
-- Postmark - Transactional emails
+- Resend - Transactional emails
 
 **Frontend:**
 - Vue 3 + TypeScript - Type-safe reactive UI
@@ -204,16 +204,16 @@ Link::create([
 
 ## 📧 Email Configuration
 
-### Postmark Setup
+### Resend Setup
 
-1. Sign up at [Postmark](https://postmarkapp.com)
-2. Get your API token
-3. Add to `.env`:
+1. Verify your domain at [Resend](https://resend.com/domains)
+2. Create an API key
+3. Add to the production `.env`, then run `php artisan optimize`:
 
 ```env
-MAIL_MAILER=postmark
-POSTMARK_TOKEN=your-token-here
-MAIL_FROM_ADDRESS=hello@yourdomain.com
+MAIL_MAILER=resend
+RESEND_KEY=your-api-key-here
+MAIL_FROM_ADDRESS=no-reply@yourdomain.com
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
