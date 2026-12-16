@@ -23,7 +23,7 @@ class SendPostNewsletterAction
     public function execute(MarkdownPost $post, bool $force = false): array
     {
         // Check if newsletter was already sent (unless forcing resend).
-        if (! $force && $post->newsletter_sent_at !== null) {
+        if (! $force && $this->posts->newsletterSentAt($post) !== null) {
             return [
                 'success' => false,
                 'message' => 'Newsletter já foi enviada para este post.',
@@ -68,7 +68,15 @@ class SendPostNewsletterAction
             }
         }
 
-        // Record the send timestamp in the post's front matter.
+        if ($sentCount === 0) {
+            return [
+                'success' => false,
+                'message' => sprintf('Nenhum e-mail foi enviado: %d falharam.', $failedCount),
+                'sent_count' => 0,
+                'failed_count' => $failedCount,
+            ];
+        }
+
         $this->posts->markNewsletterSent($post);
 
         return [

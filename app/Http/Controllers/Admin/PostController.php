@@ -37,7 +37,7 @@ class PostController extends Controller
                         'locale' => $locale,
                         'is_published' => $post->is_published,
                         'published_at' => $post->published_at?->toIso8601String(),
-                        'newsletter_sent_at' => $post->newsletter_sent_at?->toIso8601String(),
+                        'newsletter_sent_at' => $this->posts->newsletterSentAt($post)?->toIso8601String(),
                         'title' => $post->title,
                         'excerpt' => $post->excerpt,
                     ];
@@ -174,7 +174,7 @@ class PostController extends Controller
         $post = $this->posts->findOrFail($slug, $locale);
 
         // If newsletter was already sent, force resend (user already confirmed).
-        $force = $post->newsletter_sent_at !== null;
+        $force = $this->posts->newsletterSentAt($post) !== null;
 
         $result = $sendPostNewsletterAction->execute($post, $force);
 
@@ -226,7 +226,6 @@ class PostController extends Controller
               - tag1
             published_at: '{$date}'
             draft: true
-            newsletter_sent_at: ~
             ---
 
             ## Subtitle
@@ -249,7 +248,6 @@ class PostController extends Controller
           - tag1
         published_at: '{$date}'
         draft: true
-        newsletter_sent_at: ~
         ---
 
         ## Subtítulo
