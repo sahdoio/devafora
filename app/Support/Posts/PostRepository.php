@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Support\Posts;
 
+use App\Models\NewsletterSend;
 use App\Support\Locale;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -210,6 +212,7 @@ class PostRepository
         }
 
         File::moveDirectory($this->postDirectory($from), $this->postDirectory($to));
+        NewsletterSend::where('post_slug', $from)->update(['post_slug' => $to]);
     }
 
     /**
@@ -220,6 +223,8 @@ class PostRepository
         if (File::isDirectory($this->postDirectory($slug))) {
             File::deleteDirectory($this->postDirectory($slug));
         }
+
+        NewsletterSend::where('post_slug', $slug)->delete();
     }
 
     /**
@@ -230,18 +235,32 @@ class PostRepository
         if ($this->exists($slug, $locale)) {
             File::delete($this->path($slug, $locale));
         }
+
+        NewsletterSend::where('post_slug', $slug)->where('locale', $locale)->delete();
     }
 
     /**
-     * Stamp `newsletter_sent_at` in the post's front matter (in its own locale file).
+     * Record that this language version was sent. Kept in the database because
+     * the content folder is read-only in production and replaced on each deploy.
      */
     public function markNewsletterSent(MarkdownPost $post): void
     {
-        [$frontMatter, $body] = $this->parser->split($this->raw($post->slug, $post->locale));
+        NewsletterSend::updateOrCreate(
+            ['post_slug' => $post->slug, 'locale' => $post->locale],
+            ['sent_at' => now()],
+        );
+    }
 
-        $frontMatter['newsletter_sent_at'] = now()->toIso8601String();
-
-        $this->save($post->slug, $this->parser->compose($frontMatter, $body), $post->locale);
+    /**
+     * When this language version was last sent, falling back to the
+     * `newsletter_sent_at` front matter used by older posts.
+     */
+    public function newsletterSentAt(MarkdownPost $post): ?Carbon
+    {
+        return NewsletterSend::where('post_slug', $post->slug)
+            ->where('locale', $post->locale)
+            ->first()
+            ->sent_at ?? $post->newsletter_sent_at;
     }
 
     /**
