@@ -16,6 +16,7 @@
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.9",
         "league/commonmark": "^2.8",
+        "resend/resend-php": "^1.21",
         "spatie/laravel-data": "^4.18",
         "symfony/http-client": "^7.3",
         "symfony/postmark-mailer": "^7.3",
