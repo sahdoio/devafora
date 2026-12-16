@@ -33,12 +33,12 @@
                             </p>
 
                             <p style="font-size: 16px; line-height: 1.6; color: #cbd5e1; margin: 0 0 20px;">
-                                É com grande alegria que damos as boas-vindas à newsletter do <strong style="color: #60a5fa;">DevAfora</strong>!
-                                Você tomou uma decisão excelente ao se juntar a nós.
+                                Boas-vindas à newsletter do <strong style="color: #60a5fa;">DevAfora</strong>!
+                                Aqui eu compartilho o que uso, estudo e testo no dia a dia como desenvolvedor.
                             </p>
 
                             <p style="font-size: 16px; line-height: 1.6; color: #cbd5e1; margin: 0 0 20px;">
-                                A partir de agora, você receberá conteúdos exclusivos diretamente na sua caixa de entrada:
+                                A partir de agora, você vai receber na sua caixa de entrada:
                             </p>
 
                             <!-- Benefits List -->
@@ -46,31 +46,37 @@
                                 <tr>
                                     <td style="padding: 10px 0;">
                                         <span style="color: #3b82f6; font-weight: bold; font-size: 18px; margin-right: 10px;">✓</span>
-                                        <span style="color: #e2e8f0; font-size: 16px;">Conteúdos práticos sobre o ecossistema PHP — Laravel, Symfony, Slim, HyperF e arquitetura de software em geral</span>
+                                        <span style="color: #e2e8f0; font-size: 16px;"><strong>Ecossistema PHP:</strong> Symfony, Laravel e Swoole, com exemplos práticos</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td style="padding: 10px 0;">
                                         <span style="color: #3b82f6; font-weight: bold; font-size: 18px; margin-right: 10px;">✓</span>
-                                        <span style="color: #e2e8f0; font-size: 16px;">Dicas e truques para melhorar sua produtividade</span>
+                                        <span style="color: #e2e8f0; font-size: 16px;"><strong>AI Engineering:</strong> LangChain, Rig com Rust e testes com novos modelos</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td style="padding: 10px 0;">
                                         <span style="color: #3b82f6; font-weight: bold; font-size: 18px; margin-right: 10px;">✓</span>
-                                        <span style="color: #e2e8f0; font-size: 16px;">Novidades sobre arquitetura de software e boas práticas</span>
+                                        <span style="color: #e2e8f0; font-size: 16px;"><strong>Agentes no dia a dia:</strong> como eu uso agentes de IA no meu trabalho, o que funciona e o que não funciona</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td style="padding: 10px 0;">
                                         <span style="color: #3b82f6; font-weight: bold; font-size: 18px; margin-right: 10px;">✓</span>
-                                        <span style="color: #e2e8f0; font-size: 16px;">Conteúdos exclusivos que não são publicados em nenhum outro lugar</span>
+                                        <span style="color: #e2e8f0; font-size: 16px;"><strong>Arquitetura de software:</strong> Domain-Driven Design, boas práticas e decisões de projeto</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td style="padding: 10px 0;">
                                         <span style="color: #3b82f6; font-weight: bold; font-size: 18px; margin-right: 10px;">✓</span>
-                                        <span style="color: #e2e8f0; font-size: 16px;">Atualizações sobre novos posts e recursos</span>
+                                        <span style="color: #e2e8f0; font-size: 16px;"><strong>TypeScript e Node.js:</strong> experiência prática de quem já trabalhou com essas stacks</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px 0;">
+                                        <span style="color: #3b82f6; font-weight: bold; font-size: 18px; margin-right: 10px;">✓</span>
+                                        <span style="color: #e2e8f0; font-size: 16px;"><strong>Golang e Rust:</strong> meus aprendizados enquanto exploro essas linguagens</span>
                                     </td>
                                 </tr>
                             </table>
